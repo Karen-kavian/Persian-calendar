@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "karen.clock",
+  "name": "تقویم شمسی و میلادی",
+  "version": "1.0.1",
+  "author": "Karen, based on the Omarchy clock by Omarchy contributors",
+  "description": "Native Omarchy calendar with a Persian Solar Hijri toggle",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "تقویم شمسی و میلادی",
+    "description": "Native Omarchy calendar with a Persian Solar Hijri toggle",
+    "category": "Time",
+    "allowMultiple": false
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.clock"
+  },
+  "license": "MIT"
+}

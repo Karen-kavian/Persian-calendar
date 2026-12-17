@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+install-state.json
+*.zip
+*.tar.gz
+.DS_Store
+*~
