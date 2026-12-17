@@ -1,0 +1,22 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check shell scripts and entry points
+        run: |
+          for file in *.sh; do bash -n "$file"; done
+          jq -e '.schemaVersion == 1 and (.entryPoints | length > 0)' manifest.json
+          jq -r '.entryPoints[]' manifest.json | while read -r entry; do test -f "$entry" || exit 1; done
+      - run: node --test tests/*.test.cjs
+      - run: python3 tests/install.test.py
